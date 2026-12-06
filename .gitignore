@@ -1,0 +1,6 @@
+.venv/
+historical_data/
+__pycache__/
+*.pyc
+.ipynb_checkpoints/
+AGENTS.md

@@ -1,0 +1,117 @@
+"""Reusable utilities for fetching and analysing portfolio return data."""
+
+from .attribution import (
+    COUNTRY_PROXIES,
+    SECTOR_PROXIES,
+    ReturnAttribution,
+    getSyfeAllocationAttribution,
+    load_factor_returns,
+    waterfall_figure,
+)
+from .factors import (
+    DEVELOPED_5_FACTORS_URL,
+    FACTOR_COLUMNS,
+    FactorAnalysis,
+    FamaFrenchDataFetcher,
+    getFamaFrenchDeveloped5Factors,
+)
+from .fetch_data import (
+    BaseDataFetcher,
+    SyfeComposition,
+    SyfeDataFetcher,
+    YFinanceDataFetcher,
+    getSyfeFundComposition,
+    getSyfeFundReturns,
+    getYFinanceReturns,
+)
+from .historical_allocation import (
+    SyfeHistoricalAllocationFetcher,
+    WaybackClient,
+    getSyfeAllocationHistory,
+)
+from .market_registry import (
+    COUNTRY_MARKETS,
+    Market,
+    REGION_PROXIES,
+    SECTOR_MARKETS,
+    SectorMarket,
+    country_proxies,
+    sector_proxies,
+    SYFE_COUNTRY_TO_MSCI,
+    SYFE_SECTOR_TO_MSCI,
+)
+from .msci import (
+    MSCIDataFetcher,
+    getMSCIIndexReturns,
+    getMSCICountryReturns,
+    getMSCISectorReturns,
+    getSyfeMSCIAllocationAttribution,
+)
+from .performance import PortfolioAnalytics
+from .risk import (
+    get_region_factor_returns,
+    get_target_returns,
+    infer_target_type,
+    line_exposures_figure,
+    stacked_area_figure,
+)
+from .utils import (
+    CacheManager,
+    candle_rank,
+    fetch_with_retries,
+    normalize_candle_size,
+    periods_per_year,
+    resample_returns,
+    resample_rule,
+)
+
+__all__ = [
+    "COUNTRY_PROXIES",
+    "SECTOR_PROXIES",
+    "ReturnAttribution",
+    "getSyfeAllocationAttribution",
+    "load_factor_returns",
+    "waterfall_figure",
+    "DEVELOPED_5_FACTORS_URL",
+    "FACTOR_COLUMNS",
+    "FactorAnalysis",
+    "FamaFrenchDataFetcher",
+    "getFamaFrenchDeveloped5Factors",
+    "BaseDataFetcher",
+    "SyfeComposition",
+    "SyfeDataFetcher",
+    "YFinanceDataFetcher",
+    "getSyfeFundReturns",
+    "getSyfeFundComposition",
+    "getYFinanceReturns",
+    "SyfeHistoricalAllocationFetcher",
+    "WaybackClient",
+    "getSyfeAllocationHistory",
+    "Market",
+    "SectorMarket",
+    "COUNTRY_MARKETS",
+    "SECTOR_MARKETS",
+    "REGION_PROXIES",
+    "country_proxies",
+    "sector_proxies",
+    "SYFE_COUNTRY_TO_MSCI",
+    "SYFE_SECTOR_TO_MSCI",
+    "MSCIDataFetcher",
+    "getMSCIIndexReturns",
+    "getMSCICountryReturns",
+    "getMSCISectorReturns",
+    "getSyfeMSCIAllocationAttribution",
+    "PortfolioAnalytics",
+    "infer_target_type",
+    "get_target_returns",
+    "get_region_factor_returns",
+    "stacked_area_figure",
+    "line_exposures_figure",
+    "CacheManager",
+    "normalize_candle_size",
+    "candle_rank",
+    "fetch_with_retries",
+    "resample_returns",
+    "resample_rule",
+    "periods_per_year",
+]
