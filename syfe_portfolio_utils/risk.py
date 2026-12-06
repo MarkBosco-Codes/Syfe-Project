@@ -128,10 +128,24 @@ def stacked_area_figure(
     y_title: str = "Weight (%)",
     end_date=None,
     height: int = 520,
+    sort_by_mean: bool = True,
 ) -> go.Figure:
-    """Build an interactive stacked-area allocation chart."""
+    """Build an interactive stacked-area allocation chart.
+
+    When ``sort_by_mean`` is true, bands are ordered by average weight from
+    largest to smallest (the largest sits at the bottom because Plotly stacks
+    traces in insertion order). ``Other`` and ``Cash and/or Derivatives`` are
+    kept last (on top).
+    """
+    columns = list(wide.columns)
+    if sort_by_mean and columns:
+        pinned = [c for c in ("Other", "Cash and/or Derivatives") if c in columns]
+        ranked = [c for c in columns if c not in pinned]
+        order = wide[ranked].mean(axis=0).sort_values(ascending=False).index
+        columns = list(order) + pinned
+
     figure = go.Figure()
-    for column in wide.columns:
+    for column in columns:
         figure.add_trace(
             go.Scatter(
                 x=wide.index,

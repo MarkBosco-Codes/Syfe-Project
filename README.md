@@ -1,8 +1,12 @@
 # Syfe Portfolio Analytics
+## Mark Bosco 2026
 
-A small Python toolkit plus notebooks for analysing Syfe model portfolios (e.g. equity100) against market benchmarks. 
-It fetches and caches allocation history and market returns, then runs performance, risk,
-Country and Sector, and Fama/French style-factor attribution analyses.
+This notebook summarises performance, risk, and factor exposures for **Syfe Equity100** vs **ACWI** (Sep 2023 - Sep 2026). It consolidates the analysis from  Country and Sector factors and Fama/French Style factors, and concludes with a summary and next steps for a retail client.
+
+Full code: [GitHub](https://github.com/MarkBosco-Codes/Syfe-Project)
+
+
+Submission Appendix: [Google Docs](https://docs.google.com/document/d/14968HPXjGHL6qgtX55Yt6qgMiNKtOom4BmZcPBuubtc/edit?usp=sharing)
 
 ## Capabilities
 
